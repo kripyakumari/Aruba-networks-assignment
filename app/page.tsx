@@ -72,26 +72,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            {/* STATS SECTION - Trust indicators */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-20 pt-20 border-t border-border">
-              {/* Stat 1 - Uptime guarantee */}
-              <div className="animate-fade-in" style={{ animationDelay: "0.2s" }}>
-                <div className="text-3xl font-bold text-primary mb-2">99.9%</div>
-                <p className="text-muted-foreground">Uptime Guarantee</p>
-              </div>
-
-              {/* Stat 2 - Encryption strength */}
-              <div className="animate-fade-in" style={{ animationDelay: "0.4s" }}>
-                <div className="text-3xl font-bold text-primary mb-2">256-bit</div>
-                <p className="text-muted-foreground">Encryption</p>
-              </div>
-
-              {/* Stat 3 - Support availability */}
-              <div className="animate-fade-in" style={{ animationDelay: "0.6s" }}>
-                <div className="text-3xl font-bold text-primary mb-2">24/7</div>
-                <p className="text-muted-foreground">Support</p>
-              </div>
-            </div>
+            
           </div>
         </div>
       </main>
