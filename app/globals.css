@@ -1,0 +1,291 @@
+/* ===================================== */
+/* GLOBAL STYLES & DESIGN SYSTEM        */
+/* ===================================== */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Added comprehensive comments explaining the color system and design tokens */
+
+/* Root CSS Variables - Light Theme (Default) */
+:root {
+  /* Brand Colors - Aruba Orange (#FF8300) & Navy Blue (#1e3a5f) */
+  --background: oklch(0.98 0.01 70); /* Off-white background */
+  --foreground: oklch(0.15 0.02 245); /* Dark navy text color */
+  --card: oklch(1 0 0); /* Pure white for card backgrounds */
+  --card-foreground: oklch(0.15 0.02 245); /* Dark text on cards */
+  --popover: oklch(1 0 0); /* White for popovers */
+  --popover-foreground: oklch(0.15 0.02 245);
+
+  /* Primary Color - Aruba Orange (main brand color) */
+  --primary: oklch(0.62 0.19 41); /* Bright orange for buttons, links, CTAs */
+  --primary-foreground: oklch(1 0 0); /* White text on orange backgrounds */
+
+  /* Secondary Color - Navy Blue (supporting brand color) */
+  --secondary: oklch(0.25 0.08 245); /* Dark navy for secondary actions */
+  --secondary-foreground: oklch(1 0 0); /* White text on navy backgrounds */
+
+  /* Supporting Colors */
+  --muted: oklch(0.92 0.01 245); /* Light gray for disabled/muted states */
+  --muted-foreground: oklch(0.5 0.02 245); /* Gray text for secondary content */
+  --accent: oklch(0.62 0.19 41); /* Accent color (same as primary) */
+  --accent-foreground: oklch(1 0 0); /* Text on accent backgrounds */
+  --destructive: oklch(0.577 0.245 27.325); /* Red color for error states */
+  --destructive-foreground: oklch(1 0 0); /* White text on error backgrounds */
+
+  /* Component-specific Colors */
+  --border: oklch(0.92 0.01 245); /* Light border color */
+  --input: oklch(0.95 0.01 245); /* Input field background */
+  --ring: oklch(0.62 0.19 41); /* Focus ring color (orange) */
+
+  /* Chart Colors - for data visualization (if needed in future) */
+  --chart-1: oklch(0.62 0.19 41); /* Orange */
+  --chart-2: oklch(0.25 0.08 245); /* Navy */
+  --chart-3: oklch(0.55 0.12 70); /* Yellow */
+  --chart-4: oklch(0.7 0.08 245); /* Light blue */
+  --chart-5: oklch(0.65 0.15 41); /* Orange-red */
+
+  /* Border radius - consistent rounded corners */
+  --radius: 0.75rem;
+
+  /* Sidebar colors (for future sidebar implementation) */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* Dark Theme Variables */
+.dark {
+  /* Inverted color scheme for dark mode */
+  --background: oklch(0.12 0.02 245); /* Dark navy background */
+  --foreground: oklch(0.95 0.02 70); /* Light text for readability */
+  --card: oklch(0.18 0.03 245); /* Slightly lighter dark background */
+  --card-foreground: oklch(0.95 0.02 70); /* Light text on dark cards */
+  --popover: oklch(0.18 0.03 245);
+  --popover-foreground: oklch(0.95 0.02 70);
+
+  /* Primary color remains orange but adjusted for dark mode */
+  --primary: oklch(0.65 0.18 41); /* Slightly lighter orange for contrast */
+  --primary-foreground: oklch(0.15 0.02 245); /* Dark text on orange in dark mode */
+  --secondary: oklch(0.35 0.08 245); /* Lighter navy for dark mode */
+  --secondary-foreground: oklch(1 0 0); /* White text on navy */
+
+  /* ... rest of dark mode variables ... */
+  --muted: oklch(0.3 0.03 245);
+  --muted-foreground: oklch(0.65 0.02 245);
+  --accent: oklch(0.65 0.18 41);
+  --accent-foreground: oklch(0.15 0.02 245);
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.95 0.02 70);
+  --border: oklch(0.3 0.03 245);
+  --input: oklch(0.22 0.03 245);
+  --ring: oklch(0.65 0.18 41);
+  --chart-1: oklch(0.62 0.19 41);
+  --chart-2: oklch(0.25 0.08 245);
+  --chart-3: oklch(0.55 0.12 70);
+  --chart-4: oklch(0.7 0.08 245);
+  --chart-5: oklch(0.65 0.15 41);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ===================================== */
+/* BASE STYLES                          */
+/* ===================================== */
+
+@layer base {
+  /* Reset and default styles for all elements */
+  * {
+    @apply border-border outline-ring/50; /* Apply theme colors to borders and outlines */
+  }
+
+  /* Body background and text color */
+  body {
+    @apply bg-background text-foreground; /* Use theme colors globally */
+  }
+}
+
+/* ===================================== */
+/* CUSTOM ANIMATIONS                    */
+/* ===================================== */
+
+/* Smooth slide-up fade animation - used for form containers, cards */
+@keyframes slideUpFade {
+  from {
+    opacity: 0; /* Start invisible */
+    transform: translateY(20px); /* Start 20px lower */
+  }
+  to {
+    opacity: 1; /* End visible */
+    transform: translateY(0); /* End at normal position */
+  }
+}
+
+/* Slide-in from left animation - used for hero images, side elements */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px); /* Start 30px to the left */
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Simple fade-in animation - used for stats, secondary content */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scale-in animation - used for modal cards, emphasis elements */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95); /* Start slightly smaller */
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Added bounce animation for success checkmark icon */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Added progress bar animation for modal auto-close countdown */
+@keyframes progressBar {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+/* Apply animations as utility classes for easy use */
+.animate-slide-up-fade {
+  animation: slideUpFade 0.6s ease-out forwards; /* 600ms smooth entrance */
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards; /* Slightly slower fade */
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out forwards; /* Quick scale animation */
+}
+
+/* Added bounce animation utility for checkmark icon */
+.animate-bounce {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+/* Added progress bar animation utility for countdown effect */
+.animate-progress-bar {
+  animation: progressBar 3s linear forwards;
+}
+
+/* ===================================== */
+/* SPECIAL EFFECTS                      */
+/* ===================================== */
+
+/* Glassmorphism Effect - frosted glass appearance */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+  backdrop-filter: blur(10px); /* Blur background behind element */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle light border */
+}
+
+/* Glassmorphism for dark mode */
+.dark .glassmorphism {
+  background: rgba(18, 30, 50, 0.6); /* Semi-transparent dark navy */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle white border in dark mode */
+}
+
+/* ===================================== */
+/* INTERACTIVE ELEMENT TRANSITIONS      */
+/* ===================================== */
+
+/* Smooth transitions for all interactive elements */
+input,
+button,
+a {
+  @apply transition-all duration-300; /* Smooth 300ms transitions on all property changes */
+}
+
+/* Enhanced focus state for input fields */
+input:focus {
+  @apply ring-2 ring-primary/30; /* Orange focus ring at 30% opacity */
+}
